@@ -1,5 +1,8 @@
 # Бронювання аудиторій
 
+[![CI](https://github.com/Cut1e1337/engineering-culture-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Cut1e1337/engineering-culture-2026/actions/workflows/ci.yml)
+[![Мутанти курсу](https://github.com/Cut1e1337/engineering-culture-2026/actions/workflows/mutants.yml/badge.svg)](https://github.com/Cut1e1337/engineering-culture-2026/actions/workflows/mutants.yml)
+
 Невеликий веб-сервіс, через який викладачі й студентські організації подають
 заявки на аудиторію, а диспетчер навчального відділу їх переглядає і
 підтверджує. Зараз такі заявки ходять листами й повідомленнями в месенджерах,
@@ -83,7 +86,9 @@ make lint
 ```
 
 Обидві команди мають бути зеленими на свіжому клоні. Те саме ганяє CI на
-кожному pull request.
+кожному pull request: jobs `lint` і `test` обов'язкові для злиття, `build`
+зберігає звіт покриття артефактом `coverage-html`. Що було не так з
+пайплайном і як його полагоджено, описано в [docs/ci.md](docs/ci.md).
 
 Перед комітом код перевіряють хуки pre-commit (ruff і ruff format). Поставити
 їх один раз:
