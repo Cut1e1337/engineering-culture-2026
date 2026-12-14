@@ -49,4 +49,5 @@ def get_item(item_id: int) -> Item:
 def delete_item(item_id: int) -> Response:
     if not storage.delete(item_id):
         raise HTTPException(status_code=404, detail="Бронювання не знайдено")
+    print(f"Видалено бронювання {item_id}")
     return Response(status_code=204)
