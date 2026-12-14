@@ -7,11 +7,12 @@ PIP := $(VENV)/bin/pip
 IMAGE ?= starter-service
 TAG ?= dev
 
-.PHONY: help install lint test run build clean
+.PHONY: help install lint format test run build clean
 
 help:
 	@echo "make install  створити .venv і поставити залежності"
-	@echo "make lint     перевірити код лінтером"
+	@echo "make lint     перевірити код лінтером і форматування"
+	@echo "make format   відформатувати код"
 	@echo "make test     прогнати тести"
 	@echo "make run      підняти сервіс локально"
 	@echo "make build    зібрати образ (працює після ЛР6)"
@@ -26,12 +27,17 @@ install: $(VENV)/bin/python
 
 lint: install
 	$(PY) -m ruff check .
+	$(PY) -m ruff format --check .
 
 test: install
 	$(PY) -m pytest
 
 run: install
 	APP_RELOAD=1 $(PY) -m app
+
+format: install
+	$(PY) -m ruff format .
+	$(PY) -m ruff check --fix .
 
 build:
 	docker build -t $(IMAGE):$(TAG) .

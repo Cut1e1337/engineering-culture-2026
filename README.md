@@ -85,10 +85,19 @@ make lint
 Обидві команди мають бути зеленими на свіжому клоні. Те саме ганяє CI на
 кожному pull request.
 
+Перед комітом код перевіряють хуки pre-commit (ruff і ruff format). Поставити
+їх один раз:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
 ## Команди Makefile
 
 ```
-make lint    статичні перевірки коду (ruff)
+make lint    лінтер і перевірка форматування (ruff)
+make format  відформатувати код (ruff format)
 make test    тести (pytest)
 make run     підняти сервіс локально
 make build   зібрати Docker-образ
