@@ -13,11 +13,15 @@ name: CI
 on:
   push:
     branches: [main]
+  pull_request:
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
+      - name: Забрати код
+        uses: actions/checkout@v7
+
       - name: Поставити Python
         uses: actions/setup-python@v7
         with:
@@ -40,7 +44,6 @@ jobs:
           cache: pip
 
       - name: Тести
-        continue-on-error: true
         run: make test
 
   build:
