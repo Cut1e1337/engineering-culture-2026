@@ -10,6 +10,7 @@ import json
 import sys
 import threading
 import time
+import traceback
 import uuid
 from collections import Counter
 from datetime import UTC, datetime
@@ -35,6 +36,19 @@ def level_for(status: int) -> str:
     if status >= 400:
         return "warning"
     return "info"
+
+
+def crash_site(error: BaseException) -> str:
+    """Файл, рядок і функція, де виняток виник: останній кадр трасування.
+
+    Повний traceback у JSON-рядку нечитабельний, а тип винятку без місця не
+    каже, куди дивитись. Одного кадру досить, щоб відкрити потрібний рядок.
+    """
+    frames = traceback.extract_tb(error.__traceback__)
+    if not frames:
+        return "невідомо"
+    last = frames[-1]
+    return f"{last.filename.replace(chr(92), '/').split('/src/')[-1]}:{last.lineno} in {last.name}"
 
 
 class Metrics:
@@ -104,6 +118,8 @@ async def observe_requests(request: Request, call_next):
             method=request.method,
             path=request.url.path,
             error=type(error).__name__,
+            message=str(error),
+            where=crash_site(error),
         )
     else:
         status = response.status_code
