@@ -9,9 +9,12 @@ from app.storage import storage
 client = TestClient(app)
 
 
+def lines_of(captured: str) -> list[dict]:
+    return [json.loads(line) for line in captured.splitlines() if line.startswith("{")]
+
+
 def request_lines(captured: str) -> list[dict]:
-    rows = [json.loads(line) for line in captured.splitlines() if line.startswith("{")]
-    return [row for row in rows if row.get("event") == "request"]
+    return [row for row in lines_of(captured) if row.get("event") == "request"]
 
 
 def test_each_request_is_one_json_line_with_request_id(capsys):
@@ -70,8 +73,12 @@ def test_crash_inside_endpoint_is_logged_and_counted(capsys):
         response = client.get("/test-crash")
 
         assert response.status_code == 500
-        rows = request_lines(capsys.readouterr().out)
+        captured = capsys.readouterr().out
+        rows = request_lines(captured)
         assert rows[-1]["status"] == 500 and rows[-1]["level"] == "error"
+        crash = [r for r in lines_of(captured) if r.get("event") == "unhandled_exception"][-1]
+        assert crash["error"] == "RuntimeError"
+        assert "test_observability.py" in crash["where"] and "in boom" in crash["where"]
         assert metrics.snapshot()["errors_total"] == 1
     finally:
         app.router.routes[:] = [
