@@ -6,6 +6,7 @@
 """
 
 import os
+import secrets
 
 from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import PlainTextResponse
@@ -32,6 +33,12 @@ router = APIRouter()
 @router.get("/summary", response_class=PlainTextResponse)
 def summary(x_internal_key: str = Header(default="")) -> str:
     """Зведення для розсилки. Без ключа не віддається."""
-    if x_internal_key != internal_api_key():
+    expected = internal_api_key()
+    # Без налаштованого ключа ендпойнт закритий для всіх: інакше порожній
+    # заголовок збігався б з порожнім ключем. compare_digest порівнює за сталий
+    # час, тому ключ не вгадується посимвольно за часом відповіді.
+    if not expected or not secrets.compare_digest(
+        x_internal_key.encode("utf-8"), expected.encode("utf-8")
+    ):
         raise HTTPException(status_code=401, detail="Потрібен внутрішній ключ")
     return TEMPLATE.render(items=storage.list_all())
