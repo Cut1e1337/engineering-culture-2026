@@ -19,4 +19,5 @@
   - [0001. Ruff як лінтер і форматер](adr/0001-ruff-as-formatter.md)
   - [0002. Розрахунок вартості як чотири кроки](adr/0002-pricing-steps-and-constants.md)
   - [0003. Документація як код на GitHub Pages](adr/0003-docs-as-code-on-pages.md)
+- [Рев'ю патча асистента](ai-review.md) і [журнал роботи з AI](ai-log/2026-12-19-reports-patch.md).
 - [Журнал рев'ю](review-log.md): чужі pull request, які я рев'ював.
