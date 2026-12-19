@@ -76,7 +76,9 @@ http://127.0.0.1:8000/docs.
 docker run --rm -p 8000:8000 -e APP_ENV=local ghcr.io/cut1e1337/engineering-culture-2026:v0.1.0
 ```
 
-Далі `curl http://127.0.0.1:8000/health`. Список релізів і що в кожному
+Далі `curl http://127.0.0.1:8000/health`. У релізному образі лише те, що
+вже випущено: `/metrics` і `/reports/*` додані після v0.1.1 і є поки тільки в
+`main` (розділ `[Unreleased]` у CHANGELOG), тому для них запускайте локально. Список релізів і що в кожному
 змінилось: [CHANGELOG.md](CHANGELOG.md) і вкладка Releases.
 
 ### У браузері, нічого не встановлюючи
@@ -94,7 +96,16 @@ cp .env.example .env   # і впишіть APP_ENV=local
 make run
 ```
 
-Перший запуск створить `.venv` і поставить залежності. Сервіс слухає
+На Windows без `make` і WSL те саме вручну (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+$env:APP_ENV = "local"; $env:PYTHONPATH = "src"
+.venv\Scripts\python -m app
+```
+
+Перший запуск через `make` створить `.venv` і поставить залежності. Сервіс слухає
 http://127.0.0.1:8000. `make run` займає термінал і сам перезапускає сервіс
 після правок коду, тому перевіряйте його з другого вікна:
 

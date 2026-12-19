@@ -10,6 +10,7 @@
 - [Відкат v0.1.1 до v0.1.0](rollback.md): як це вже робилось і скільки зайняло.
 - [Postmortem 2026-12-19: 500 на списку](postmortems/2026-12-19-list-window-500.md).
 - [SLO і error budget](slo.md)
+- [Onboarding в обидва боки](onboarding.md)
 - [Метрики DORA](metrics.md) і [ретро](retro.md).: що обіцяємо і що робимо, коли не тримаємо.
 - [Безпека](security.md): модель загроз, витік ключа, залежності.
 
