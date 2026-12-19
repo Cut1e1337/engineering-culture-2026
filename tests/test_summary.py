@@ -31,3 +31,10 @@ def test_summary_lists_items():
     assert response.status_code == 200
     assert "Записів: 1" in response.text
     assert "Перший запис" in response.text
+
+
+def test_summary_is_closed_when_key_is_not_configured(monkeypatch):
+    monkeypatch.delenv("INTERNAL_API_KEY")
+
+    assert client.get("/summary").status_code == 401
+    assert client.get("/summary", headers={"X-Internal-Key": ""}).status_code == 401
