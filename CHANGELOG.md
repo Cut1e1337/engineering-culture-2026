@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
+### Changed
+
+- `APP_ENV` більше не має значення за замовчуванням: без цієї змінної сервіс не стартує і пише, чого йому бракує. Раніше сервіс тихо піднімався як `local` там, де мав бути `prod`.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
@@ -19,5 +25,6 @@
 
 - Розрахунок вартості в `legacy/pricing.py` розбитий на кроки з названими константами, поведінка не змінилась.
 
-[Unreleased]: https://github.com/Cut1e1337/engineering-culture-2026/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Cut1e1337/engineering-culture-2026/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Cut1e1337/engineering-culture-2026/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Cut1e1337/engineering-culture-2026/releases/tag/v0.1.0
