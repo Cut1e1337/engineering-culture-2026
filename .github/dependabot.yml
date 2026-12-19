@@ -1,0 +1,19 @@
+# Dependabot раз на тиждень перевіряє залежності Python і версії actions у
+# workflows і відкриває pull request з оновленням. Alert про вразливість
+# приходить одразу, незалежно від розкладу.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [dependencies]
