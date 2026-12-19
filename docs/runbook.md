@@ -26,22 +26,32 @@ make run
 ## Як перевірити, що сервіс живий
 
 ```bash
-curl -s http://127.0.0.1:8000/health
-# {"status":"ok","version":"0.1.1"}
+python tools/healthcheck.py http://127.0.0.1:8000   # код виходу 0, якщо живий
+curl -s http://127.0.0.1:8000/metrics
+# {"requests_total":590,"errors_total":0,"responses_by_status":{...},"duration_ms_p95":1.27,...}
 docker ps --filter name=booking --format '{{.Status}}'
 ```
+
+`errors_total` рахує відповіді 5xx. Цілі і бюджет помилок: [slo.md](slo.md).
 
 Версія у відповіді `/health` має збігатися з тегом образу. Якщо контейнер у
 стані `Exited`, причина в логах.
 
 ## Де логи
 
-Сервіс пише в stdout, окремих файлів логів немає:
+Сервіс пише в stdout, окремих файлів логів немає. Кожен рядок це JSON з
+полями `ts`, `level`, `event`, а для запитів ще `request_id`, `method`, `path`,
+`status`, `duration_ms`. 4xx пишуться рівнем `warning`, 5xx рівнем `error`.
 
 ```bash
 docker logs --tail 50 booking
-docker logs -f booking   # стежити наживо
+docker logs -f booking                                   # стежити наживо
+docker logs booking | grep '"level": "error"'            # тільки падіння
+docker logs booking | grep '"request_id": "abc123"'      # один запит
 ```
+
+`request_id` повертається клієнту в заголовку `X-Request-ID`: за ним рядок
+скарги користувача знаходиться в лозі.
 
 Локально під `make run` логи йдуть у той самий термінал. Рядок
 `RuntimeError: Змінна оточення APP_ENV не задана` означає, що контейнер
