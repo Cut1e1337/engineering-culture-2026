@@ -3,6 +3,7 @@
 from fastapi import FastAPI, HTTPException, Response
 
 from app import __version__
+from app.archive import window
 from app.config import settings
 from app.models import Item, ItemCreate, ItemStatus
 from app.observability import log, metrics, observe_requests
@@ -37,6 +38,9 @@ def list_items(status: ItemStatus | None = None, sort: str = "created_at") -> li
         raise HTTPException(status_code=422, detail="Сортувати можна лише за created_at")
     if status is not None:
         items = [item for item in items if item.status == status]
+    average = window.observe(len(items))
+    if average is not None:
+        log("info", "list_window", average_items=average)
     return sorted(items, key=lambda item: item.created_at, reverse=newest_first)
 
 
