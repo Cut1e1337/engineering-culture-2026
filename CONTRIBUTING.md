@@ -28,6 +28,7 @@
 - `refactor/pricing-rules` зміна коду без зміни поведінки
 - `chore/code-style` налаштування, залежності, хуки
 - `ci/fix-pipeline` пайплайн GitHub Actions
+- `build/docker-release` Dockerfile, збірка і реліз образу
 - `revert/log-deleted-booking` відкат злитого PR
 
 Після злиття PR гілку видаляю.
@@ -47,6 +48,7 @@
 - `refactor` зміна коду без зміни поведінки
 - `chore` налаштування, залежності, хуки
 - `ci` зміни пайплайна в `.github/workflows/`
+- `build` Dockerfile, збірка образу і релізний процес
 - `revert` відкат злитого коміту, в описі хеш того, що відкочується
 
 Коміти курсу, які я забираю через cherry-pick (виклики ЛР2 і ЛР4), лишаються

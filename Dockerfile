@@ -1,18 +1,30 @@
-# Заготовка образу. Добудовується на ЛР6, до того `make build` падає навмисно.
+# Образ сервісу бронювання аудиторій.
+#
+# Залежності ставляться окремим шаром до копіювання коду: зміна в src/ не
+# перезбирає шар із залежностями. Конфігурація приходить зі змінних оточення
+# (docker run -e ...), файл .env в образ не потрапляє, дивіться .dockerignore.
 
 FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src \
+    APP_HOST=0.0.0.0 \
+    APP_PORT=8000
+
 WORKDIR /app
 
-# TODO ЛР6: скопіювати опис залежностей і поставити їх окремим шаром, щоб
-#           зміна коду не перезбирала весь образ.
+COPY pyproject.toml ./
+RUN python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))" > /tmp/requirements.txt \
+    && pip install --no-cache-dir -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
+
+RUN useradd --create-home --uid 10001 app
 
 COPY src/ ./src/
 
-# TODO ЛР6: конфігурація має приходити зі змінних оточення, а не з файлу .env,
-#           запакованого в образ.
-# TODO ЛР6: процес усередині образу не повинен працювати від root.
-# TODO ЛР6: додати EXPOSE і CMD, який піднімає uvicorn на 0.0.0.0.
+USER app
 
-# TODO ЛР6: приберіть цей рядок, коли образ справді збирається і запускається.
-RUN echo "Заготовка Dockerfile не добудована. Це завдання ЛР6." && exit 1
+EXPOSE 8000
+
+CMD ["python", "-m", "app"]
